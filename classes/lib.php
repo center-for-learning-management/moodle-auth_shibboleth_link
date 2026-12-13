@@ -186,15 +186,16 @@ class lib {
         global $DB;
 
         // Compare idpusername case sensitive!
+        // Leading zeros are only stripped from the incoming username, never from the stored one,
+        // otherwise a login as "123" would also match the link of another person with "00123".
         $idpusernamewhere = $DB->sql_equal('idpusername', '?');
-        $trimmedcolwhere = $DB->sql_equal("TRIM(LEADING '0' FROM idpusername)", '?');
         $sql = "SELECT *
                     FROM {auth_shibboleth_link}
                     WHERE idp = ?
                         AND (
                             {$idpusernamewhere}
                             OR
-                            {$trimmedcolwhere}
+                            {$idpusernamewhere}
                         )";
         $dbparams = [
             $idpparams['idp'],

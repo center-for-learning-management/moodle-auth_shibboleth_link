@@ -87,7 +87,7 @@ final class lib_test extends \advanced_testcase {
         $this->assertEquals('Max', $fetched->idpfirstname);
         $this->assertEquals(lib::SOURCE_USER, $fetched->source);
 
-        // Retrieve when stored value has leading zeros stripped or vice versa.
+        // Retrieve when stored value has leading zeros stripped.
         $trimmedparams = $params;
         $trimmedparams['idpusername'] = '0000987654';
         $fetchedtrimmed = lib::link_get($trimmedparams);
