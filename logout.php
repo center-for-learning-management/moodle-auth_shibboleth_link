@@ -89,7 +89,7 @@ For more information see:
 
     <types>
        <schema targetNamespace="urn:mace:shibboleth:2.0:sp:notify"
-           xmlns="http://www.w3.org/2001/10/XMLSchema"
+           xmlns="http://www.w3.org/2000/10/XMLSchema"
            xmlns:notify="urn:mace:shibboleth:2.0:sp:notify">
 
             <simpleType name="string">
