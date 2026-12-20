@@ -268,6 +268,19 @@ class lib {
     }
 
     /**
+     * Converts a first name to the part which is added to an already used email address ("family+firstname@...").
+     *
+     * Only keeps characters allowed in an email address, because first names can contain spaces, umlauts etc.
+     *
+     * @param string $firstname The first name.
+     * @return string The first name in ASCII with lowercase letters, digits and hyphens only.
+     */
+    public static function clean_email_suffix(string $firstname): string {
+        $suffix = \core_text::strtolower(\core_text::specialtoascii($firstname));
+        return preg_replace('![^a-z0-9-]!', '', $suffix);
+    }
+
+    /**
      * Validates a front-channel logout return URL to prevent open redirects (#18).
      *
      * @param string $returnurl The raw return URL parameter.

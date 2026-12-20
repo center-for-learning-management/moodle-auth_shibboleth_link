@@ -68,7 +68,8 @@ if ($linkorcreate > 0 && !empty($idpparams['idp'])) {
 
             if ($testuser && $testuser->deleted == 0) {
                 // User already exists, use email address with firstname suffix.
-                $email = str_replace('@', '+' . strtolower($idpparams['userinfo']['firstname']) . '@', $email);
+                $suffix = \auth_shibboleth_link\lib::clean_email_suffix($idpparams['userinfo']['firstname']);
+                $email = str_replace('@', '+' . $suffix . '@', $email);
 
                 $testuser = $DB->get_record_select('user', 'deleted=0 AND username=?', [$email]);
                 if ($testuser) {
